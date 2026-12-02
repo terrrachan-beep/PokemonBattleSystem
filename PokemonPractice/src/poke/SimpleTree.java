@@ -32,12 +32,35 @@ public class SimpleTree {
     String showname() {
         return this.名字;
     }
+    
+    void bfs_showall() {
+
+        // BFS：Queueを使って、1階層ずつ走訪する
+
+        Queue<SimpleTree> 佇列 =
+            new LinkedList<SimpleTree>();
+
+        佇列.add(this);
+
+        while (!佇列.isEmpty()) {
+
+            SimpleTree 目前 = 佇列.poll();
+
+            System.out.println(目前.showname());
+
+            for (SimpleTree item : 目前.子) {
+                佇列.add(item);
+            }
+        }
+    }
+
 //    void bfs_showall() {
 //    	System.out.println(this.showname());
 //        if (!葉節點()) {
 //            for (SimpleTree item : this.子) {
 //            	item.showall();
 //    }
+    
     void showall() {
         System.out.println(this.showname());
 
@@ -93,3 +116,5 @@ public class SimpleTree {
         
     }
 }
+
+
