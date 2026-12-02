@@ -25,5 +25,30 @@ public class Graph1 {
 		g1.addedge("常青市");
 		g1.addedge("枯葉市");
 	}
+	
+	public void bfs() {
+	    boolean[] visited = new boolean[City.size()];
+
+	    for (boolean i : visited) {
+	        i = false;
+	    }
+
+	    int start = 3;
+
+	    Queue<String> 佇列 =
+	            new LinkedList<String>();
+
+	    佇列.offer(City.get(start));
+	    visited[start] = true;
+
+	    while (!佇列.isEmpty()) {
+	        String 目前 = 佇列.poll();
+
+	        // 取出最前面的節點
+	        System.out.println(目前);
+
+	        for (int i = 0; i < City.size(); i++)
+
+	
 }
 
